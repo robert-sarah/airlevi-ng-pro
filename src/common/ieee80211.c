@@ -1,5 +1,10 @@
 #include "../../include/ieee80211.h"
 
+static int parse_mgmt_frame(const unsigned char *packet, int len, unsigned char subtype, network_info_t *network, client_info_t *client);
+static int parse_data_frame(const unsigned char *packet, int len, network_info_t *network, client_info_t *client);
+static int parse_ctrl_frame(const unsigned char *packet, int len, network_info_t *network, client_info_t *client);
+static int parse_information_elements(const unsigned char *ie_data, int ie_len, network_info_t *network);
+
 int parse_ieee80211_frame(const unsigned char *packet, int len, network_info_t *network, client_info_t *client) {
     if (len < IEEE80211_HDRLEN) return 0;
     

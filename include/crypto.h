@@ -82,5 +82,7 @@ void sha1_hash(const unsigned char *data, int len, unsigned char *hash);
 int parse_eapol_frame(const unsigned char *packet, int len, wpa_handshake_t *handshake);
 int crack_wep_key(const unsigned char **ivs, const unsigned char **packets, int *packet_lens, int num_packets, wep_key_t *key);
 int dictionary_attack_wpa(const wpa_handshake_t *handshake, const char *wordlist_file, char *password);
+static int hmac_sha1_prf(const unsigned char *key, int key_len, const unsigned char *data, int data_len, unsigned char *output, int output_len);
+static unsigned long crc32(const unsigned char *data, int len);
 
 #endif // CRYPTO_H

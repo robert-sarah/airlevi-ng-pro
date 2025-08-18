@@ -95,6 +95,10 @@ typedef struct {
 
 // Function prototypes
 int parse_ieee80211_frame(const unsigned char *packet, int len, network_info_t *network, client_info_t *client);
+static int parse_mgmt_frame(const unsigned char *packet, int len, unsigned char subtype, network_info_t *network, client_info_t *client);
+static int parse_data_frame(const unsigned char *packet, int len, network_info_t *network, client_info_t *client);
+static int parse_ctrl_frame(const unsigned char *packet, int len, network_info_t *network, client_info_t *client);
+static int parse_information_elements(const unsigned char *ie_data, int ie_len, network_info_t *network);
 int extract_ssid(const unsigned char *ie_data, int ie_len, char *ssid);
 encryption_type_t detect_encryption(const unsigned char *ie_data, int ie_len, int privacy);
 int get_channel_from_ie(const unsigned char *ie_data, int ie_len);
