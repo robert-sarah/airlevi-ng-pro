@@ -2,6 +2,16 @@
 #include "../include/ieee80211.h"
 #include "../include/crypto.h"
 
+// Function prototypes
+void analyze_packet_for_crypto(const unsigned char *packet, int len, capture_file_t *cf);
+int is_eapol_frame(const unsigned char *packet, int len);
+int is_wep_data_frame(const unsigned char *packet, int len);
+int crack_wpa_handshakes(void);
+int crack_wep_keys(void);
+void print_capture_summary(void);
+int detect_encryption_type(void);
+void *crack_thread(void *arg);
+
 typedef struct {
     char filename[256];
     pcap_t *handle;

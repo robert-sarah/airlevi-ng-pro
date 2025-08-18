@@ -3,6 +3,9 @@
 #include <sys/types.h>
 #include <ifaddrs.h>
 
+// Function prototypes
+void detect_chipset_and_capabilities(wireless_interface_t *iface);
+
 typedef struct {
     char interface[IFNAMSIZ];
     char driver[32];

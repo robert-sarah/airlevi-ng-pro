@@ -3,6 +3,15 @@
 #include <linux/if_packet.h>
 #include <net/ethernet.h>
 
+// Function prototypes
+void detect_chipset_and_capabilities(wireless_interface_t *iface);
+int create_auth_frame(unsigned char *frame, const unsigned char *client, const unsigned char *bssid);
+int create_assoc_frame(unsigned char *frame, const unsigned char *client, const unsigned char *bssid);
+int is_arp_packet(const unsigned char *packet, int len);
+void print_attack_stats(void);
+int is_encrypted_data_frame(const unsigned char *packet, int len, const unsigned char *bssid);
+int perform_chopchop_on_packet(const unsigned char *packet, int len);
+
 typedef enum {
     ATTACK_DEAUTH = 0,
     ATTACK_FAKE_AUTH,

@@ -2,6 +2,12 @@
 #include "../include/ieee80211.h"
 #include "../include/crypto.h"
 
+// Function prototypes
+void update_network_database(const network_info_t *new_network);
+void update_client_database(const client_info_t *new_client);
+void update_display(void);
+void *channel_hopper(void *arg);
+
 static network_info_t networks[MAX_NETWORKS];
 static client_info_t clients[MAX_CLIENTS];
 static int network_count = 0;
