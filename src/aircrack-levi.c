@@ -1,6 +1,7 @@
 #include "../include/common.h"
 #include "../include/ieee80211.h"
 #include "../include/crypto.h"
+#include "../include/platform.h"
 
 // Function prototypes
 void analyze_packet_for_crypto(const unsigned char *packet, int len, capture_file_t *cf);
@@ -30,14 +31,16 @@ static int wep_mode = 0;
 static int wpa_mode = 0;
 
 void print_usage(const char *program) {
-    printf("AirCrack-Levi %s - WEP/WPA/WPA2 Key Recovery\n\n", AIRLEVI_VERSION);
+    print_airlevi_banner("AirCrack-Levi - WEP/WPA/WPA2/WPA3 Key Recovery");
     printf("Usage: %s [options] <capture_files>\n\n", program);
     printf("Options:\n");
-    printf("  -w <wordlist>        Wordlist file for WPA/WPA2\n");
+    printf("  -w <wordlist>        Wordlist file for WPA/WPA2/WPA3\n");
     printf("  -b <bssid>           Target BSSID\n");
     printf("  -e <essid>           Target ESSID\n");
     printf("  -n <nbcpu>           Number of CPU cores to use\n");
     printf("  -l <filename>        Write key to file\n");
+    printf("  --gpu                Enable GPU acceleration\n");
+    printf("  --benchmark          Run performance benchmark\n");
     printf("  -v                   Verbose mode\n");
     printf("  -h                   Show this help\n");
     printf("\nExamples:\n");

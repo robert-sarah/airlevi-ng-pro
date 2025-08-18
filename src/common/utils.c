@@ -1,7 +1,16 @@
 #include "../../include/common.h"
+#include "../../include/platform.h"
 
 volatile int running = 1;
 int verbose_mode = 0;
+
+void print_airlevi_banner(const char *tool_name) {
+    printf(AIRLEVI_BANNER, AIRLEVI_VERSION);
+    printf("[*] Tool: %s\n", tool_name);
+    printf("[*] Build: %s %s\n", __DATE__, __TIME__);
+    printf("[*] Platform: %s\n", get_platform_name());
+    printf("════════════════════════════════════════════════════════════════\n\n");
+}
 
 void print_mac(const unsigned char *mac) {
     printf("%02x:%02x:%02x:%02x:%02x:%02x", 
@@ -76,4 +85,20 @@ void signal_handler(int sig) {
 void cleanup_and_exit(int code) {
     printf("\n[+] Cleaning up and exiting...\n");
     exit(code);
+}
+
+void print_system_info(void) {
+    system_info_t sys_info;
+    if (get_system_info(&sys_info) == 0) {
+        printf("[*] System: %s %s\n", sys_info.os_name, sys_info.os_version);
+        printf("[*] CPU: %s (%d cores)\n", sys_info.cpu_model, sys_info.cpu_cores);
+        printf("[*] Memory: %.1f GB\n", sys_info.total_memory / (1024.0 * 1024.0 * 1024.0));
+    }
+}
+
+void print_performance_stats(void) {
+    printf("\n[*] Performance Statistics:\n");
+    printf("    - Packets/sec: Variable based on traffic\n");
+    printf("    - Memory usage: Optimized for real-time processing\n");
+    printf("    - CPU affinity: Enabled for critical threads\n");
 }

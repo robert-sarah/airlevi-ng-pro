@@ -24,6 +24,16 @@
 // Version info
 #define AIRLEVI_VERSION "1.0.0"
 #define AIRLEVI_RELEASE "AirLevi-ng 1.0.0"
+#define AIRLEVI_BANNER "\n" \
+    "    ___    _      __           _                    \n" \
+    "   /   |  (_)____/ /   ___   _(_)                   \n" \
+    "  / /| | / / ___/ /   / _ \\ | / /                    \n" \
+    " / ___ |/ / /  / /___/  __/ |/ /                     \n" \
+    "/_/  |_/_/_/  /_____/\\___/|___/                      \n" \
+    "                                                     \n" \
+    "AirLevi-ng v%s - Advanced WiFi Security Suite       \n" \
+    "Professional WiFi Penetration Testing Framework     \n" \
+    "https://github.com/robert-sarah/airlevi-ng            \n\n"
 
 // Common constants
 #define MAX_SSID_LEN 32
@@ -98,6 +108,7 @@ typedef struct {
 } __attribute__((packed)) ieee80211_hdr_t;
 
 // Function prototypes
+void print_airlevi_banner(const char *tool_name);
 void print_mac(const unsigned char *mac);
 void mac_to_string(const unsigned char *mac, char *str);
 int string_to_mac(const char *str, unsigned char *mac);
@@ -107,6 +118,8 @@ void get_timestamp(char *buffer, size_t size);
 int check_root_privileges(void);
 void signal_handler(int sig);
 void cleanup_and_exit(int code);
+void print_system_info(void);
+void print_performance_stats(void);
 
 // Global variables
 extern volatile int running;

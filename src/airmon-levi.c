@@ -1,4 +1,5 @@
 #include "../include/common.h"
+#include "../include/platform.h"
 #include <linux/wireless.h>
 #include <sys/types.h>
 #include <ifaddrs.h>
@@ -18,16 +19,18 @@ static wireless_interface_t interfaces[MAX_INTERFACES];
 static int interface_count = 0;
 
 void print_usage(const char *program) {
-    printf("AirMon-Levi %s - Monitor Mode Management\n\n", AIRLEVI_VERSION);
+    print_airlevi_banner("AirMon-Levi - Monitor Mode Management");
     printf("Usage: %s <command> [interface]\n\n", program);
     printf("Commands:\n");
     printf("  start <interface>    - Enable monitor mode on interface\n");
     printf("  stop <interface>     - Disable monitor mode on interface\n");
     printf("  check               - Check wireless interfaces\n");
     printf("  list                - List all wireless interfaces\n");
+    printf("  info                - Show system and interface info\n");
     printf("\nExamples:\n");
     printf("  %s start wlan0\n", program);
     printf("  %s stop wlan0mon\n", program);
+    printf("  %s check\n", program);
     printf("  %s check\n", program);
 }
 
@@ -204,6 +207,11 @@ void check_processes(void) {
 
 int main(int argc, char *argv[]) {
     if (!check_root_privileges()) {
+        return 1;
+    }
+    
+    if (argc < 2) {
+        print_usage(argv[0]);
         return 1;
     }
     

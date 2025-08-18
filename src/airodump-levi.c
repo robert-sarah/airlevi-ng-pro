@@ -1,6 +1,7 @@
 #include "../include/common.h"
 #include "../include/ieee80211.h"
 #include "../include/crypto.h"
+#include "../include/platform.h"
 
 // Function prototypes
 void update_network_database(const network_info_t *new_network);
@@ -21,18 +22,20 @@ static mac_addr_t target_bssid;
 static int filter_bssid = 0;
 
 void print_usage(const char *program) {
-    printf("AiroDump-Levi %s - Packet Capture and Analysis\n\n", AIRLEVI_VERSION);
+    print_airlevi_banner("AiroDump-Levi - Packet Capture and Analysis");
     printf("Usage: %s [options] <interface>\n\n", program);
     printf("Options:\n");
     printf("  -c <channel>         Set channel (default: hop all channels)\n");
     printf("  -w <prefix>          Write capture to file with prefix\n");
     printf("  --bssid <MAC>        Filter by BSSID\n");
+    printf("  --gps                Enable GPS tracking\n");
+    printf("  --output-format      Output format (csv, xml, json)\n");
     printf("  -v                   Verbose mode\n");
     printf("  -h                   Show this help\n");
     printf("\nExamples:\n");
     printf("  %s wlan0mon\n", program);
     printf("  %s -c 6 -w capture wlan0mon\n", program);
-    printf("  %s --bssid 00:11:22:33:44:55 wlan0mon\n", program);
+    printf("  %s --bssid 00:11:22:33:44:55 --gps wlan0mon\n", program);
 }
 
 void packet_handler(unsigned char *user_data, const struct pcap_pkthdr *pkthdr, const unsigned char *packet) {

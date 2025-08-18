@@ -2,7 +2,7 @@ CC = gcc
 CXX = g++
 CFLAGS = -Wall -Wextra -O2 -std=c99
 CXXFLAGS = -Wall -Wextra -O2 -std=c++17
-LDFLAGS = -lpcap -lpthread -lcrypto -lssl
+LDFLAGS = -lpcap -lpthread -lcrypto -lssl -lsqlite3 -lgps -ljson-c
 
 # Source directories
 SRCDIR = src

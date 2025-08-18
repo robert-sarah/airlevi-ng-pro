@@ -1,5 +1,6 @@
 #include "../include/common.h"
 #include "../include/ieee80211.h"
+#include "../include/platform.h"
 #include <linux/if_packet.h>
 #include <net/ethernet.h>
 
@@ -29,7 +30,7 @@ static int attack_count = 0;
 static int delay_ms = 100;
 
 void print_usage(const char *program) {
-    printf("AirePlay-Levi %s - Injection Attacks\n\n", AIRLEVI_VERSION);
+    print_airlevi_banner("AirePlay-Levi - Injection Attacks");
     printf("Usage: %s [attack] [options] <interface>\n\n", program);
     printf("Attacks:\n");
     printf("  --deauth <count>     Deauthentication attack\n");
@@ -37,6 +38,7 @@ void print_usage(const char *program) {
     printf("  --arpreplay          ARP replay attack\n");
     printf("  --chopchop           ChopChop attack\n");
     printf("  --fragment           Fragmentation attack\n");
+    printf("  --test-injection     Test injection capabilities\n");
     printf("\nOptions:\n");
     printf("  -a <bssid>           Target access point BSSID\n");
     printf("  -c <client>          Target client MAC address\n");
