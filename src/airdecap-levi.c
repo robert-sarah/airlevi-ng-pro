@@ -1,6 +1,7 @@
 #include "../include/common.h"
 #include "../include/ieee80211.h"
 #include "../include/crypto.h"
+#include "../include/platform.h"
 
 static char input_file[256] = "";
 static char output_file[256] = "";
@@ -12,19 +13,21 @@ static mac_addr_t target_bssid;
 static int filter_bssid = 0;
 
 void print_usage(const char *program) {
-    printf("AirDecap-Levi %s - Packet Decryption\n\n", AIRLEVI_VERSION);
+    print_airlevi_banner("AirDecap-Levi - Packet Decryption");
     printf("Usage: %s [options] <input.cap>\n\n", program);
     printf("Options:\n");
     printf("  -w <key>             WEP key in hex (without colons)\n");
-    printf("  -p <passphrase>      WPA/WPA2 passphrase\n");
+    printf("  -p <passphrase>      WPA/WPA2/WPA3 passphrase\n");
     printf("  -e <essid>           Target ESSID for WPA\n");
     printf("  -b <bssid>           Target BSSID\n");
     printf("  -o <output>          Output file (default: <input>-dec.cap)\n");
+    printf("  --batch              Batch decrypt multiple files\n");
     printf("  -v                   Verbose mode\n");
     printf("  -h                   Show this help\n");
     printf("\nExamples:\n");
     printf("  %s -w 1234567890 capture.cap\n", program);
     printf("  %s -p \"mypassword\" -e \"MyNetwork\" capture.cap\n", program);
+    printf("  %s --batch -w keys.txt *.cap\n", program);
 }
 
 int parse_wep_key(const char *key_str) {
