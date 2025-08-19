@@ -26,6 +26,11 @@ ML_SOURCES = $(SRCDIR)/airlevi-ml.c $(COMMON_SOURCES)
 CRACKENGINE_SOURCES = $(SRCDIR)/airlevi-crack-engine.c $(COMMON_SOURCES)
 WARDRIVE_SOURCES = $(SRCDIR)/airlevi-wardrive.c $(COMMON_SOURCES)
 
+# Additional advanced tools
+ADVANCED_SOURCES = src/airlevi-web.c src/airlevi-bluetooth.c src/airlevi-enterprise.c src/airlevi-forensics.c src/airlevi-automation.c src/airlevi-api.c src/airlevi-iot.c src/airlevi-mobile.c src/airlevi-cloud.c
+ADVANCED_OBJECTS = $(ADVANCED_SOURCES:.c=.o)
+ADVANCED_TARGETS = airlevi-web airlevi-bluetooth airlevi-enterprise airlevi-forensics airlevi-automation airlevi-api airlevi-iot airlevi-mobile airlevi-cloud
+
 # Object files
 AIRMON_OBJECTS = $(AIRMON_SOURCES:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 AIRODUMP_OBJECTS = $(AIRODUMP_SOURCES:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
@@ -78,6 +83,24 @@ $(BINDIR)/airlevi-crack-engine: $(CRACKENGINE_OBJECTS)
 $(BINDIR)/airlevi-wardrive: $(WARDRIVE_OBJECTS)
 	$(CC) $(WARDRIVE_OBJECTS) -o $@ $(LDFLAGS)
 
+airlevi-forensics: $(SRCDIR)/airlevi-forensics.c $(COMMON_OBJECTS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) -lsqlite3 -lpcre -lz
+
+airlevi-automation: $(SRCDIR)/airlevi-automation.c $(COMMON_OBJECTS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) -lsqlite3 -ljson-c -lcron
+
+airlevi-api: $(SRCDIR)/airlevi-api.c $(COMMON_OBJECTS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) -lmicrohttpd -ljson-c -lsqlite3
+
+airlevi-iot: $(SRCDIR)/airlevi-iot.c $(COMMON_OBJECTS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) -lsqlite3 -ljson-c -lzigbee -lzwave
+
+airlevi-mobile: $(SRCDIR)/airlevi-mobile.c $(COMMON_OBJECTS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) -lmicrohttpd -ljson-c -lsqlite3 -lqrencode
+
+airlevi-cloud: $(SRCDIR)/airlevi-cloud.c $(COMMON_OBJECTS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS) -lcurl -ljson-c -lsqlite3 -lssl -lcryptoevi-crack-engine
+
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -I$(INCDIR) -c $< -o $@
@@ -86,7 +109,12 @@ clean:
 	rm -rf $(OBJDIR) $(BINDIR)
 
 install: all
-	cp $(TARGETS) /usr/local/bin/
+	cp $(TARGETS) $(ADVANCED_TARGETS) /usr/local/bin/
+	cp scripts/*.sh /usr/local/bin/
+	mkdir -p /usr/local/share/airlevi/
+	cp README.md /usr/local/share/airlevi/
+	mkdir -p /etc/airlevi/
+	echo "# AirLevi-ng Configuration" > /etc/airlevi/airlevi.conf
 	chmod +x /usr/local/bin/airmon-levi
 	chmod +x /usr/local/bin/airodump-levi
 	chmod +x /usr/local/bin/aireplay-levi
