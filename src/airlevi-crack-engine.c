@@ -1,7 +1,7 @@
 #include "../include/common.h"
 #include "../include/crypto.h"
 #include "../include/advanced.h"
-#include <pthread.h>
+#include "../include/platform.h"
 #include <immintrin.h>
 
 // Ultra-fast multi-threaded cracking engine
@@ -277,6 +277,9 @@ int split_wordlist(const char *wordlist, int num_threads) {
 }
 
 int main(int argc, char *argv[]) {
+    print_airlevi_banner("AirLevi-CrackEngine - Multi-threaded Password Cracking");
+    print_system_info();
+    print_performance_stats();
     char *wordlist = NULL;
     char *capture_file = NULL;
     int num_threads = get_cpu_count();
@@ -316,7 +319,6 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     
-    printf("AirLevi-ng Crack Engine %s\n", AIRLEVI_VERSION);
     printf("[*] Threads: %d\n", num_threads);
     printf("[*] Vectorized: %s\n", enable_vectorized ? "YES" : "NO");
     printf("[*] GPU: %s\n", enable_gpu ? "YES" : "NO");

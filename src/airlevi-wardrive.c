@@ -370,9 +370,13 @@ int main(int argc, char *argv[]) {
     int min_signal = -100;
     int speed_limit = 120; // km/h
     
+    print_airlevi_banner("AirLevi-Wardrive - Advanced WiFi Mapping");
+    
     if (!check_root_privileges()) {
         return 1;
     }
+    
+    print_system_info();
     
     // Parse arguments
     for (int i = 1; i < argc; i++) {

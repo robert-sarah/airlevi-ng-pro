@@ -1,5 +1,6 @@
 #include "../include/common.h"
 #include "../include/advanced.h"
+#include "../include/platform.h"
 #include <math.h>
 
 // Machine Learning Engine for WiFi Security Analysis
@@ -181,8 +182,9 @@ int detect_deauth_flood_ml(void) {
 }
 
 int main(int argc, char *argv[]) {
+    print_airlevi_banner("AirLevi-ML - Machine Learning Engine");
+    print_system_info();
     if (argc < 2) {
-        printf("AirLevi-ng ML Engine %s\n", AIRLEVI_VERSION);
         printf("Usage: %s <capture_file>\n", argv[0]);
         return 1;
     }

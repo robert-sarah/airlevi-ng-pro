@@ -319,6 +319,9 @@ int start_turbo_mode(const char *interface, int enable_gps, int enable_ml, int a
     
     printf("[+] TURBO mode initialized\n");
     printf("[+] Database: %s\n", db_path);
+    printf("[*] Interface: %s\n", interface);
+    printf("[*] Threads: %d\n", thread_count);
+    printf("[*] Features: GPS, ML, Auto-Crack, Real-time DB\n");
     
     // Start multi-threaded processing
     thread_count = get_cpu_count();
@@ -557,10 +560,15 @@ int main(int argc, char *argv[]) {
     int enable_ml = 0;
     int auto_crack = 0;
     int stealth_mode = 0;
+    int thread_count = 4;
+    
+    print_airlevi_banner("AirLevi-Turbo - Ultra-Fast WiFi Scanner");
     
     if (!check_root_privileges()) {
         return 1;
     }
+    
+    print_system_info();
     
     if (argc < 2) {
         print_turbo_usage(argv[0]);

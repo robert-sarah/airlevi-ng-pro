@@ -1,5 +1,6 @@
 #include "../include/common.h"
 #include "../include/ieee80211.h"
+#include "../include/platform.h"
 
 static char output_file[256] = "";
 static int frame_type = IEEE80211_FTYPE_MGMT;
@@ -13,7 +14,7 @@ static unsigned char custom_payload[2048];
 static int payload_len = 0;
 
 void print_usage(const char *program) {
-    printf("PacketForge-Levi %s - Custom Packet Creation\n\n", AIRLEVI_VERSION);
+    print_airlevi_banner("PacketForge-Levi - Custom Packet Creation");
     printf("Usage: %s [options]\n\n", program);
     printf("Options:\n");
     printf("  -o <file>            Output file\n");
